@@ -1,28 +1,63 @@
+:root {
+  --background-gradient: linear-gradient(180deg, #0e5020, #d39f3d, #ad742d);
+  --card-bg: rgba(255, 255, 255, 0.12);
+  --card-bg-hover: rgba(255, 255, 255, 0.25);
+  --card-border: rgba(255, 255, 255, 0.25);
+}
+
 /* --- Base Styles --- */
 body, html {
-  margin: 0; padding: 0;
-  width: 100%; height: 100vh;
+  margin: 0; 
+  padding: 0;
+  width: 100%;
+  min-height: 100vh; /* Changed from height to min-height */
   font-family: 'Segoe UI', sans-serif;
-  overflow: hidden;
+  overflow-y: auto;  /* Allows vertical scrolling */
+  overflow-x: hidden;
+}
+
+/* --- Logo Styling --- */
+.logo {
+  display: block;
+  max-width: 750px;       /* Control the size of the logo */
+  width: 90%;             /* Responsive width for mobile */
+  height: auto;
+  margin-bottom: 30px;    /* Space between logo and cards */
+  position: relative;
+  z-index: 10;            /* Keeps it above the background layer */
 }
 
 .main {
-  display: flex; width: 100vw; height: 100vh;
-  position: relative; align-items: center; justify-content: center;
+  display: flex; 
+  flex-direction: column; /* Stacks Logo on top of Cards */
+  width: 100vw; 
+  min-height: 100vh;
+  position: relative; 
+  align-items: center; 
+  justify-content: flex-start; /* Aligns content to top for scrolling */
 }
 
 .main_back {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(180deg, #546eff, #b09aff, #879dff);
+  position: fixed; /* Pinned to the background so it doesn't move when scrolling */
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  background: var(--background-gradient);
   z-index: -1;
 }
 
-/* --- Responsive Container --- */
+/* --- Card Container Adjustments --- */
 .card-container {
   display: flex;
-  flex-direction: row; /* Default side-by-side */
-  width: 100%; height: 100%;
-  gap: 10px; padding: 15px; box-sizing: border-box;
+  flex-direction: column;
+  width: 100%; 
+  max-width: 1200px;
+  height: 60vh; /* Set a fixed height so the expansion effect works */
+  gap: 10px; 
+  padding: 20px; 
+  box-sizing: border-box;
+  margin-bottom: 50px; /* Space at the bottom of the page */
 }
 
 /* --- Expanding Panels --- */
@@ -30,16 +65,16 @@ body, html {
   flex: 1; height: 100%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   overflow: hidden; cursor: pointer; border-radius: 20px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--card-bg);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--card-border);
   transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
   position: relative;
 }
 
 .expand-card:hover {
   flex: 5;
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--card-bg-hover);
 }
 
 /* --- Label Styles --- */
@@ -50,7 +85,7 @@ body, html {
 
 /* Vertical Text for Desktop/Tablet-Horizontal */
 @media (min-width: 1025px), (orientation: landscape) {
-  .label { transform: rotate(-90deg); min-width: 20em; font-size: 1.4rem; }
+  .label { min-width: 20em; font-size: 1.4rem; }
 }
 
 .expand-card:hover .label { opacity: 0; }
@@ -70,30 +105,111 @@ body, html {
   display: flex; align-items: center; justify-content: center; transition: 0.3s;
 }
 .social-item svg { fill: white; }
-.social-item:hover { transform: scale(1.1); background: #cc39a4; } /* Brand hover colors can be added individually */
+
+/* --- Individual Brand Hover Colors --- */
+
+/* Instagram: Gradient-like purple/pink */
+.social-item.instagram-hover:hover { 
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); 
+}
+
+/* Threads: Sleek Black */
+.social-item.threads-hover:hover { 
+  background-color: #000000; 
+}
+
+/* X (Twitter): Black or Dark Gray */
+.social-item.x-hover:hover { 
+  background-color: #0f1419; 
+}
+
+/* TikTok: High-contrast Cyan/Red mix or Black */
+.social-item.tiktok-hover:hover { 
+  background-color: #000000; 
+  box-shadow: 2px 2px #fe2c55, -2px -2px #25f4ee; /* TikTok "glitch" effect */
+}
+
+/* Twitch: Classic Purple */
+.social-item.twitch-hover:hover { 
+  background-color: #9146ff; 
+}
+
+/* Reddit: Vibrant Orange-Red */
+.social-item.reddit-hover:hover { 
+  background-color: #ff4500; 
+}
 
 /* --- MEDIA QUERIES: MOBILE & TABLET VERTICAL --- */
 @media (max-width: 1024px) and (orientation: portrait), (max-width: 768px) {
+  .logo {
+    min-width: 100%;
+    margin: 30px auto 15px auto; /* Adjust spacing for mobile */
+  }
   .card-container {
-    flex-direction: column; /* Stacks panels horizontally (on top of each other) */
+    flex-direction: column; /* Stacks panels vertically */
+    height: auto;
+    min-height: 90vh;
+    padding: 10px;
+    gap: 8px;
   }
 
   .expand-card {
-    width: 100%; height: auto; /* Allow height to change based on flex */
+    width: 100%;
+    height: 100%; /* Take up equal available space */
+    min-height: 120px; /* Ensure they don't collapse too small */
     flex: 1;
+    padding: 0; /* Remove specific padding that causes offsets */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers label and content perfectly */
+    align-items: center;
   }
 
   .expand-card:hover {
-    flex: 3; /* Expands vertically now */
+    flex: 4; /* Expands significantly more than others */
   }
 
   .label {
-    transform: rotate(0deg); /* Text is now horizontal for readability */
-    position: relative;
-    font-size: 1.1rem;
+    transform: rotate(0deg); /* Horizontal text */
+    position: absolute; /* Keep it absolute so it doesn't move when content appears */
+    font-size: 2.5rem; 
     min-width: auto;
+    letter-spacing: 0.3em;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Hard center in the card */
   }
   
-  .expanded-info h2 { font-size: 1.5rem; margin: 5px 0; }
-  .expanded-info p { font-size: 0.9rem; }
+  /* Hide the label immediately when content starts to show */
+  .expand-card:hover .label {
+    opacity: 0;
+    display: none;
+  }
+
+  .expanded-info {
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .expanded-info h2 { 
+    font-size: 1.4rem; 
+    margin: 0 0 10px 0; 
+  }
+  
+  .expanded-info p { 
+    font-size: 0.9rem; 
+    margin: 0 auto;
+    max-width: 80%; 
+  }
+
+  .social-grid {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  
+  .social-item {
+    width: 45px; /* Slightly smaller for mobile screens */
+    height: 45px;
+  }
 }
